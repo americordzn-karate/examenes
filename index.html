@@ -256,6 +256,55 @@ tbody td{padding:7px 11px;border-bottom:1px solid #eee;vertical-align:middle}
 .sin-table td{padding:7px 10px;border-bottom:1px solid #eee;vertical-align:middle}
 .sin-table input[type=text]{border:1px solid var(--border);border-radius:5px;padding:5px 8px;width:100%;font-family:var(--font);font-size:.84rem}
 </style>
+<style id="tema-senshikan">
+/* TEMA SENSHI-KAN: solo colores. Para volver a los anteriores, borre este bloque. */
+:root{
+  --bg:#26282b;--white:#33363a;
+  --ink:#fff;--ink2:#e4e5e7;--ink3:#bdc0c4;--ink4:#8d9197;
+  --border:#6b6f75;
+  --gold:#dab438;--gold-l:#4a4126;
+  --red:#ff8a7a;--red-d:#e86a59;--red-l:#4a302e;
+  --green:#6fd693;--green-bg:#24432f;
+  color-scheme:dark;
+}
+a{color:var(--gold)}
+.topbar,thead tr,.ficha-head,.cg-h{background:#151618;color:#fff}
+.topbar{border-bottom:2px solid var(--gold)}
+.brand .k{color:var(--gold)}
+.tnav button{border-color:var(--border);color:#fff}
+.tnav button:hover,.tnav button.on,.btn-red,.btn-dark,.btn-ghost,.asp-btn.sel{background:var(--gold);border-color:var(--gold);color:#17181a}
+.btn-ghost{border:1px solid var(--gold)}
+.tnav button:hover,.btn-red:hover,.btn-dark:hover,.btn-ghost:hover{background:#e9c75a;color:#17181a}
+.gtab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.asp-btn:hover:not(.sel):not(.dis){border-color:var(--gold);color:var(--gold)}
+.asp-btn.dis{background:#2c2e31;color:#73777d;border-color:#45484d}
+.aspecto-row,.ficha-footer,.obs-toggle,tbody td,.sin-table td{border-color:#54585e}
+.ficha-footer,.obs-textarea,.cg-rl{background:#2d3033}
+.obs-textarea:focus{background:#222427}
+.obs-toggle:hover,.ficha-footer .obs-toggle:hover{background:#3c4045}
+tbody tr:nth-child(even){background:#383b40}
+tbody tr:hover{background:#44474d}
+.b-pend{background:#45484d}
+.kata-badge{color:var(--gold)}
+.cinta{border-color:#c9ccd0}
+.cinta-inner{border-color:#c9ccd0}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not(#login-token),select,textarea{background-color:#222427;color:#fff;border-color:var(--border)}
+input::placeholder,textarea::placeholder{color:#9a9ea4}
+input[type=checkbox],input[type=radio]{accent-color:var(--gold)!important}
+#toast{background:#151618;border:1px solid var(--border);color:#fff}
+#toast.err{background:#a93226}
+.login-screen{background:#1c1d20}
+.login-box{background:var(--white);color:#fff;border:1px solid var(--border)}
+.login-box button,.login-box button[style]{background:var(--gold)!important;color:#17181a!important;border:1px solid var(--gold)!important}
+#login-msg{color:var(--red)}
+#login-token{background:#222427;color:#fff}
+div[style*="border-radius:16px"] .btn-ghost{background:transparent;color:var(--gold)}
+div[style*="border-radius:16px"] .btn-ghost:hover{background:#45484d}
+/* Ventanas emergentes (traen fondo blanco escrito en la etiqueta) */
+div[style*="background:#fff;border-radius:16px"],div[style*="background:#fff;border-radius:14px"]{background:var(--white)!important;border:1px solid var(--border);color:#fff}
+div[style*="background:#e8e6e1"]{background:#484c52!important}
+div[style*="background:#e8e6e1"]>div[style*="position:absolute"]{text-shadow:0 0 3px #000,0 0 3px #000}
+</style>
 </head>
 <body>
   <div id="login-screen" class="login-screen">
