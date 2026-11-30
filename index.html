@@ -220,6 +220,10 @@ tbody td{padding:7px 11px;border-bottom:1px solid #eee;vertical-align:middle}
 .ficha-head{cursor:pointer;user-select:none}
 .ficha-head:hover{filter:brightness(1.15)}
 
+/* BOTÓN DE ETIQUETA */
+.btn-etiqueta{background:rgba(255,255,255,.12);border:0;border-radius:6px;padding:4px 8px;font-size:1.05rem;line-height:1.2;cursor:pointer}
+.btn-etiqueta:hover{background:rgba(255,255,255,.28)}
+
 /* KATA BADGE */
 .kata-badge{font-size:.72rem;font-weight:600;color:#b8860b;letter-spacing:.02em;margin-top:3px}
 
@@ -1075,6 +1079,30 @@ function buildConcentrador(rows) {
 //  ALUMNOS
 // ══════════════════════════════════════════
 
+// ── ETIQUETA DEL ALUMNO ──
+const ETIQUETA_URL = "https://americordzn-karate.github.io/CintasAlumnos/index.html";
+
+// Grado actual → grado al que aspira
+function gradoAspira(g) {
+  const t = String(g === null || g === undefined ? "" : g).trim();
+  const dan = t.match(/(\d+)\s*dan/i);
+  if (dan) return (parseInt(dan[1], 10) + 1) + " Dan";
+  const n = parseInt(t, 10);
+  if (n === 1) return "1 Dan";
+  if (n >= 2 && n <= 10) return (n - 1) + " Kyu";
+  return "";
+}
+function attrEtiqueta(v) {
+  return String(v === null || v === undefined ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+function imprimirEtiqueta(btn) {
+  const grado = gradoAspira(btn.dataset.grado);
+  if (!grado) toast("No se reconoció el grado; escríbalo en la página de la etiqueta.", true);
+  // Mismo nombre de pestaña: se reutiliza sin recargar. "t" permite repetir al mismo alumno.
+  const datos = new URLSearchParams({ nombre: btn.dataset.nombre, grado: grado, t: Date.now() });
+  window.open(ETIQUETA_URL + "#" + datos.toString(), "etiquetaAlumno");
+}
+
 async function cargarAlumnos() {
 
   const grupo = gActivo.alum;
@@ -1116,6 +1144,9 @@ async function cargarAlumnos() {
           <div style="display:flex;align-items:center;gap:8px">
             ${cintaHTML(a.grado)}
             <div class="ficha-num">#${a.numero}</div>
+            <button type="button" class="btn-etiqueta" title="Imprimir etiqueta" aria-label="Imprimir etiqueta"
+              data-nombre="${attrEtiqueta(a.nombre)}" data-grado="${attrEtiqueta(a.grado)}"
+              onclick="event.stopPropagation(); imprimirEtiqueta(this)">🏷️</button>
           </div>
 
         </div>
